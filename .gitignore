@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.rein/
+.sessions/
+*.tgz
+*.log
+.DS_Store
