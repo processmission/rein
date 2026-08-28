@@ -1,0 +1,56 @@
+# The immutable rein minimal Agent preset over the official dsh rc.
+#
+# Persistent Bash is the official dsh tool backed by the official PTY terminal
+# seam. The filesystem group is agent-scoped so multiple Agents can mount this
+# preset without sharing service instances.
+
+- id: persona
+  name: '@deepseek-ai/dsh-persona'
+  config:
+    text: You are a helpful software engineer assistant.
+    complete: true
+    includeRuntimeContext: false
+
+- id: persistent-shell
+  name: cordis:group
+  group: true
+  isolate:
+    terminals: true
+  config:
+    - id: pty
+      name: '@deepseek-ai/dsh-terminal'
+
+    - id: terminal-bash
+      name: '@deepseek-ai/dsh-terminal-bash'
+      config:
+        timeoutMs: 300000
+
+    - id: persistent-bash
+      name: '@deepseek-ai/dsh-tool-bash-persistent'
+      config:
+        timeoutMs: 300000
+        description: |-
+          Run commands in a persistent bash shell.
+          * State, including the current directory and exported environment variables, persists across calls for this agent.
+          * Use the terminal only when persistent state or interactive input is needed; use the filesystem tools for bounded edits.
+          * Please avoid commands that may produce a very large amount of output.
+          * Please run long-lived commands in the background.
+
+    - id: terminal-tools
+      name: '@deepseek-ai/dsh-tool-terminal'
+
+- id: filesystem
+  name: cordis:group
+  group: true
+  isolate:
+    fs: true
+  config:
+    - id: fs-local
+      name: '@deepseek-ai/dsh-fs-local'
+      config:
+        cwd: !!js get('reinRuntime').cwd
+
+    - id: str-replace-editor
+      name: '@deepseek-ai/dsh-tool-str-replace-editor'
+      config:
+        maxOutputChars: 16000

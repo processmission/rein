@@ -1,0 +1,3 @@
+name: 极简模式
+description: 基于 dsh 持久 PTY、文件、任务、技能和子代理能力的端侧编码 Agent，带会话压缩。
+order: 3
