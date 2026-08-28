@@ -1,0 +1,263 @@
+# rein's endpoint composition over the latest supported dsh release.
+#
+# The composition keeps the stable dsh runtime plus the endpoint capabilities
+# used by the retained domain channel. Shell execution, PTY sessions, process
+# groups, approval, persistence, compaction, skills, goals and subagents are
+# all supplied by dsh. rein's only front-door plugin is the line REPL.
+
+- id: timer
+  name: '@deepseek-ai/cordis-plugin-timer'
+
+- id: invariants
+  name: '@deepseek-ai/dsh-invariants'
+
+- id: llm
+  name: '@deepseek-ai/dsh-llm'
+
+- id: session
+  name: '@deepseek-ai/dsh-session'
+
+- id: session-title
+  name: '@deepseek-ai/dsh-session-title'
+  config:
+    fallbackMaxWords: 5
+    fallbackMaxBytes: 120
+    maxTitleBytes: 240
+
+- id: agent
+  name: '@deepseek-ai/dsh-agent'
+
+- id: agent-loop
+  name: '@deepseek-ai/dsh-agent-loop'
+  config:
+    agents: []
+
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-flash
+
+- id: settings
+  name: '@deepseek-ai/dsh-settings-file'
+
+- id: credentials
+  name: '@deepseek-ai/dsh-credentials-local'
+
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek'
+
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers: {}
+
+- id: session-persistence-jsonl
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: !!js get('reinRuntime').sessionsRoot
+    compression: zstd
+
+- id: session-checkpoint-policy
+  name: '@deepseek-ai/dsh-session-checkpoint-policy'
+
+- id: session-projection
+  name: '@deepseek-ai/dsh-session-projection'
+
+- id: token-meter
+  name: '@deepseek-ai/dsh-token-meter'
+
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+  config:
+    thresholdRatio: 0.8
+    retainRatio: 0.16
+    maxTokens: 8192
+    compactionRetries: 1
+
+- id: agent-presets
+  name: '@deepseek-ai/dsh-agent-presets'
+  config:
+    default: minimal
+    includeUserRoot: true
+    roots:
+      - path: !!js get('reinRuntime').systemPresets
+        trust: system
+
+- id: user-questions
+  name: '@deepseek-ai/dsh-user-questions'
+
+- id: tool-ask-user
+  name: '@deepseek-ai/dsh-tool-ask-user'
+
+- id: skills
+  name: '@deepseek-ai/dsh-skill'
+
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+    customSkillDirs: !!js get('reinRuntime').skillRoots
+
+- id: agent-instructions
+  name: '@deepseek-ai/dsh-agent-instructions'
+  config:
+    maxBytes: 1048576
+
+- id: tool-skill
+  name: '@deepseek-ai/dsh-tool-skill'
+
+- id: goal
+  name: '@deepseek-ai/dsh-goal'
+
+- id: goal-round-driver
+  name: '@deepseek-ai/dsh-goal-round-driver'
+
+- id: tool-goal
+  name: '@deepseek-ai/dsh-tool-goal'
+
+- id: plan-mode
+  name: '@deepseek-ai/dsh-plan-mode'
+  config:
+    section: |
+      You are in plan mode. Explore and design before presenting a complete
+      plan through exit_plan_mode.
+
+- id: command-goal
+  name: '@deepseek-ai/dsh-command-goal'
+
+- id: session-query
+  name: '@deepseek-ai/dsh-session-query'
+
+- id: subagent
+  name: '@deepseek-ai/dsh-subagent'
+
+- id: subagent-spawn
+  name: '@deepseek-ai/dsh-subagent-spawn-in-process'
+  config:
+    providerName: spawn
+
+- id: subagent-fork
+  name: '@deepseek-ai/dsh-subagent-fork-in-process'
+  config:
+    providerName: fork
+
+- id: tool-subagent
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: spawn
+    toolName: subagent
+    backgroundMode: continuable
+    maxDepth: 1
+
+- id: tool-subagent-fork
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: fork
+    toolName: subagent_fork
+    backgroundMode: continuable
+    maxDepth: 1
+
+- id: subprocess
+  name: '@deepseek-ai/dsh-subprocess-local'
+
+- id: sandbox
+  name: '@deepseek-ai/dsh-sandbox-local'
+
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  config:
+    mode: workspace-write
+    workspaceRoot: !!js get('reinRuntime').cwd
+
+- id: shell-sandbox
+  name: '@deepseek-ai/dsh-bash-sandbox'
+  config:
+    cwd: !!js get('reinRuntime').cwd
+    timeoutMs: 300000
+
+- id: permission-presets
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+        description: Read files and inspect the workspace without writes.
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+        description: Write within the active workspace, with approval when required.
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+        description: Full local access without approval prompts.
+    defaultPreset: workspace-write
+
+- id: shell-env
+  name: '@deepseek-ai/dsh-shell-env'
+
+- id: fs
+  name: '@deepseek-ai/dsh-fs-local'
+  config:
+    cwd: !!js get('reinRuntime').cwd
+
+- id: jobs-local
+  name: '@deepseek-ai/dsh-jobs-local'
+
+- id: approval
+  name: '@deepseek-ai/dsh-user-approval'
+  config:
+    policy: ask
+
+- id: tool-bash
+  name: '@deepseek-ai/dsh-tool-bash'
+
+- id: tool-jobs
+  name: '@deepseek-ai/dsh-tool-jobs'
+
+- id: fs-policy
+  name: '@deepseek-ai/dsh-fs-observation-policy'
+
+- id: tool-fs
+  name: '@deepseek-ai/dsh-tool-fs'
+
+- id: tool-todo
+  name: '@deepseek-ai/dsh-tool-todo'
+  config:
+    allowParallelInProgress: true
+
+- id: tools
+  name: '@deepseek-ai/dsh-tools'
+
+- id: system-prompt
+  name: '@deepseek-ai/dsh-system-prompt'
+  config:
+    persona: ''
+
+- id: commands
+  name: '@deepseek-ai/dsh-commands'
+
+- id: working-activity
+  name: 'dsh-working-activity'
+  config:
+    publish: false
+    publishIntervalMs: 500
+
+- id: workspaces
+  name: 'cordis:rein-workspaces'
+
+- id: command-trees
+  name: 'cordis:rein-command-trees'
+
+- id: settings-sections
+  name: 'cordis:rein-settings-sections'
+
+- id: scenes
+  name: 'cordis:rein-scenes'
+
+- id: extensions
+  name: 'cordis:rein-extensions'
+
+- id: repl
+  name: 'cordis:rein-repl'
