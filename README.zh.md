@@ -54,8 +54,9 @@ REPL 使用 `❯ ` 表示新输入，使用 `… ` 表示续行。物理行末�
 执行一次提问后退出：
 
 ```sh
+rein --ask "run the tests"
+# 简写形式：
 rein "run the tests"
-# 显式写法：
 rein ask "run the tests"
 ```
 
@@ -115,6 +116,7 @@ pnpm build
 ```sh
 make run
 make run ARGS='ask "run the tests"'
+make cli ARGS='--ask "run the tests"'
 make cli ARGS='"run the tests"'
 make cli ARGS='--model deepseek-v4-flash "检查这个项目"'
 ```

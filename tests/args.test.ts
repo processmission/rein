@@ -19,6 +19,11 @@ test('a direct positional prompt selects one-shot mode', () => {
     assert.equal(args.ask, 'run the tests');
 });
 
+test('the --ask option selects one-shot mode', () => {
+    const args = parseArgs(['--ask', 'run', 'the', 'tests']);
+    assert.equal(args.ask, 'run the tests');
+});
+
 test('ask without a prompt fails', () => {
     assert.throws(() => parseArgs(['ask']), ArgsError);
 });

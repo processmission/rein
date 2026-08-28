@@ -60,8 +60,9 @@ diagnostics for the current session.
 Run one prompt and exit:
 
 ```sh
+rein --ask "run the tests"
+# short aliases:
 rein "run the tests"
-# equivalent explicit form:
 rein ask "run the tests"
 ```
 
@@ -128,6 +129,7 @@ The same flow is available through the Makefile:
 ```sh
 make run
 make run ARGS='ask "run the tests"'
+make cli ARGS='--ask "run the tests"'
 make cli ARGS='"run the tests"'
 make cli ARGS='--model deepseek-v4-flash "inspect this project"'
 ```

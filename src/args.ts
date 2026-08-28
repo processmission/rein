@@ -2,14 +2,15 @@
  * CLI argument parsing for `rein`.
  *
  * Hand-rolled (no commander dependency): the surface is small and stable —
- * `rein`, `rein "<prompt>"`, `rein ask "<prompt>"`, and a handful of flags.
- * Keeps the install small and the help text in one place.
+ * `rein`, `rein --ask "<prompt>"`, `rein "<prompt>"`, `rein ask "<prompt>"`,
+ * and a handful of flags. Keeps the install small and the help text in one
+ * place.
  *
  * @module rein/args
  */
 
 export interface ReinArgs {
-    /** Prompt text when invoked as `rein "..."` or `rein ask "..."`. */
+    /** Prompt text when invoked as `rein --ask`, `rein "..."`, or `rein ask`. */
     ask: string | null;
     /** Model id for this run only (never written back to settings). */
     model: string | null;
@@ -25,7 +26,7 @@ export interface ReinArgs {
     help: boolean;
 }
 
-const USAGE = `Usage: rein ["<prompt>"] [options]
+const USAGE = `Usage: rein [--ask "<prompt>"] [options]
 
 Commands:
   (none)              enter the interactive REPL
@@ -33,6 +34,7 @@ Commands:
   ask "<prompt>"      run one prompt and exit
 
 Options:
+  --ask "<prompt>"    run one prompt and exit
   --model <id>        model id for this run only
   --preset <id>       preset id for this run only
   --resume <id>       resume a persisted session
@@ -66,8 +68,8 @@ export function parseArgs(argv: readonly string[]): ReinArgs {
         }
         return value;
     };
-    // Command-aware parsing: once `ask` or a direct prompt starts, every
-    // following non-flag token is prompt text (hyphen-leading included);
+    // Command-aware parsing: once `ask`, `--ask`, or a direct prompt starts,
+    // every following non-flag token is prompt text (hyphen-leading included);
     // `--` ends option parsing everywhere; recognized flags keep working after
     // `ask` or a direct prompt (`rein ask --help` is help).
     const flagTarget = new Map<string, 'model' | 'preset' | 'resume' | 'config'>([
@@ -105,6 +107,11 @@ export function parseArgs(argv: readonly string[]): ReinArgs {
         if (!endOfOptions && arg === 'ask') {
             commandSeen = true;
             positionals.push(arg);
+            continue;
+        }
+        if (!endOfOptions && arg === '--ask') {
+            commandSeen = true;
+            positionals.push(take(arg, i++));
             continue;
         }
         if (!endOfOptions && arg.startsWith('-') && arg !== '-') {
