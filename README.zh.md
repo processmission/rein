@@ -115,6 +115,8 @@ pnpm build
 ```sh
 make run
 make run ARGS='ask "run the tests"'
+make cli ARGS='"run the tests"'
+make cli ARGS='--model deepseek-v4-flash "检查这个项目"'
 ```
 
 架构决策记录在 [DESIGN.md](DESIGN.md)，开发约定记录在 [AGENTS.md](AGENTS.md)。

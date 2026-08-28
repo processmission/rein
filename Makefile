@@ -1,10 +1,12 @@
-.PHONY: build run test lint
+.PHONY: build cli run test lint
 
 build:
 	@pnpm build
 
-run: build
+cli: build
 	@./dist/bin.js $(ARGS)
+
+run: cli
 
 test:
 	@pnpm test
