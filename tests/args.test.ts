@@ -14,6 +14,11 @@ test('ask collects the prompt', () => {
     assert.equal(args.ask, 'run the tests');
 });
 
+test('a direct positional prompt selects one-shot mode', () => {
+    const args = parseArgs(['run', 'the', 'tests']);
+    assert.equal(args.ask, 'run the tests');
+});
+
 test('ask without a prompt fails', () => {
     assert.throws(() => parseArgs(['ask']), ArgsError);
 });
@@ -38,10 +43,6 @@ test('missing flag value fails', () => {
 
 test('unknown option fails', () => {
     assert.throws(() => parseArgs(['--frobnicate']), /unknown option/);
-});
-
-test('stray positional fails', () => {
-    assert.throws(() => parseArgs(['hello']), /unexpected argument/);
 });
 
 test('end-of-options and command-aware parsing', () => {

@@ -302,8 +302,8 @@ The REPL preserves the complete dsh-TUI command vocabulary while replacing
 pickers, scenes, and dialogs with text output and line-oriented input. The
 first release exposes:
 
-- Top-level: `rein`, `rein ask "<prompt>"`, `--model`, `--preset`, `--resume`,
-  `--config`, `--yes`, `--help`, and `--version`.
+- Top-level: `rein`, `rein "<prompt>"`, `rein ask "<prompt>"`, `--model`,
+  `--preset`, `--resume`, `--config`, `--yes`, `--help`, and `--version`.
 - Interactive conversation commands: `/new`, `/clear`, `/compact`, `/resume`,
   `/rename`, `/recap`, `/rewind`, `/tree`, `/fork`, `/export`, `/btw`, and
   `/trace`.
@@ -471,6 +471,7 @@ composition changes explicitly.
 | D025 | Set `DSH_HOME=~/.rein` and retain dsh's original single-root names; project `.rein` is limited to project skills and rein session/trace artifacts | Implements the requested path rename with maximum leverage from dsh defaults and no custom settings merge, preset-root hierarchy, profile migration, or project secret store |
 | D026 | Model human-interactive intent separately from TTY capability; the no-argument REPL prints prompts over any usable line transport, while TTY-only editing/completion remains conditional | Terminal hosts may proxy stdin as a socket without a controlling terminal; hiding the prompt in that valid interactive mode made a working REPL appear broken |
 | D027 | Align the line-oriented REPL on an owned interaction contract: primary/continuation prompts, workspace-scoped private history, bounded command search and formatted completion, dsh-channel cancellation, and sanitized TTY titles | These endpoint ergonomics improve fluency without importing a full-screen composer, duplicating dsh runtime behavior, or claiming command/source compatibility with another CLI |
+| D028 | Accept a direct positional prompt (`rein "<prompt>"`) as the one-shot alias of `rein ask "<prompt>"` | Keeps the common single-request path short while preserving the explicit form, REPL behavior, flags, and one shared driver |
 
 ## 15. Milestones
 

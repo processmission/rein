@@ -2,14 +2,14 @@
  * CLI argument parsing for `rein`.
  *
  * Hand-rolled (no commander dependency): the surface is small and stable —
- * `rein`, `rein ask "<prompt>"`, and a handful of flags. Keeps the install
- * small and the help text in one place.
+ * `rein`, `rein "<prompt>"`, `rein ask "<prompt>"`, and a handful of flags.
+ * Keeps the install small and the help text in one place.
  *
  * @module rein/args
  */
 
 export interface ReinArgs {
-    /** Prompt text when invoked as `rein ask "..."`. */
+    /** Prompt text when invoked as `rein "..."` or `rein ask "..."`. */
     ask: string | null;
     /** Model id for this run only (never written back to settings). */
     model: string | null;
@@ -25,10 +25,11 @@ export interface ReinArgs {
     help: boolean;
 }
 
-const USAGE = `Usage: rein [ask "<prompt>"] [options]
+const USAGE = `Usage: rein ["<prompt>"] [options]
 
 Commands:
   (none)              enter the interactive REPL
+  "<prompt>"          run one prompt and exit
   ask "<prompt>"      run one prompt and exit
 
 Options:
@@ -44,7 +45,8 @@ export class ArgsError extends Error {}
 
 /**
  * Parse process.argv (without the node/bin prefix) into {@link ReinArgs}.
- * Unknown flags and stray positionals fail loud with {@link ArgsError}.
+ * Unknown flags fail loud with {@link ArgsError}; positional text is a direct
+ * one-shot prompt unless the explicit `ask` command was used.
  */
 export function parseArgs(argv: readonly string[]): ReinArgs {
     const out: ReinArgs = {
@@ -64,10 +66,10 @@ export function parseArgs(argv: readonly string[]): ReinArgs {
         }
         return value;
     };
-    // Command-aware parsing: once `ask` starts the command, every following
-    // non-flag token is prompt text (hyphen-leading included); `--` ends
-    // option parsing everywhere; recognized flags keep working after `ask`
-    // (`rein ask --help` is help, `rein ask -- --help` is the prompt).
+    // Command-aware parsing: once `ask` or a direct prompt starts, every
+    // following non-flag token is prompt text (hyphen-leading included);
+    // `--` ends option parsing everywhere; recognized flags keep working after
+    // `ask` or a direct prompt (`rein ask --help` is help).
     const flagTarget = new Map<string, 'model' | 'preset' | 'resume' | 'config'>([
         ['--model', 'model'],
         ['--preset', 'preset'],
@@ -114,6 +116,7 @@ export function parseArgs(argv: readonly string[]): ReinArgs {
             throw new ArgsError(`unknown option: ${arg}\n\n${USAGE}`);
         }
         positionals.push(arg);
+        if (arg !== 'ask') commandSeen = true;
     }
     if (positionals.length > 0 && positionals[0] === 'ask') {
         out.ask = positionals.slice(1).join(' ');
@@ -125,7 +128,14 @@ export function parseArgs(argv: readonly string[]): ReinArgs {
             }
         }
     } else if (positionals.length > 0) {
-        throw new ArgsError(`unexpected argument: ${positionals[0]}\n\n${USAGE}`);
+        out.ask = positionals.join(' ');
+        if (out.ask.trim() === '') {
+            if (out.help || out.version) {
+                out.ask = null;
+            } else {
+                throw new ArgsError(`a prompt is required, e.g. rein "run the tests"`);
+            }
+        }
     }
     return out;
 }

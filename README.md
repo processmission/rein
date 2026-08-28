@@ -60,6 +60,8 @@ diagnostics for the current session.
 Run one prompt and exit:
 
 ```sh
+rein "run the tests"
+# equivalent explicit form:
 rein ask "run the tests"
 ```
 

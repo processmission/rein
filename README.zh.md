@@ -54,6 +54,8 @@ REPL 使用 `❯ ` 表示新输入，使用 `… ` 表示续行。物理行末�
 执行一次提问后退出：
 
 ```sh
+rein "run the tests"
+# 显式写法：
 rein ask "run the tests"
 ```
 
