@@ -26,7 +26,21 @@ providers are available.
 Node.js 24 or newer is required.
 
 ```sh
-pnpm add -g @processmission/rein
+curl -fsSL https://raw.githubusercontent.com/processmission/rein/main/install.sh | sh
+```
+
+The installer downloads the current GitHub source, installs its dependencies,
+builds `dist/bin.js` in a staging directory, and registers the `rein` command
+under a user-writable bin directory. It does not require a package-registry
+account. Set `REIN_REF` to install a branch or tag, or `REIN_BIN_DIR` to choose
+the command directory.
+
+To install from a checked-out copy instead:
+
+```sh
+pnpm install
+make build
+pnpm add -g .
 ```
 
 ## Use

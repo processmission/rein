@@ -398,6 +398,7 @@ rein/
 ├── config/
 │   ├── rein.cordis.yml     # endpoint composition template
 │   └── presets/minimal/    # immutable built-in Agent preset
+├── install.sh              # curl/bootstrap installer for GitHub source
 └── tests/
 ```
 
@@ -474,6 +475,7 @@ composition changes explicitly.
 | D027 | Align the line-oriented REPL on an owned interaction contract: primary/continuation prompts, workspace-scoped private history, bounded command search and formatted completion, dsh-channel cancellation, and sanitized TTY titles | These endpoint ergonomics improve fluency without importing a full-screen composer, duplicating dsh runtime behavior, or claiming command/source compatibility with another CLI |
 | D028 | Accept a direct positional prompt (`rein "<prompt>"`) as the one-shot alias of `rein ask "<prompt>"` | Keeps the common single-request path short while preserving the explicit form, REPL behavior, flags, and one shared driver |
 | D029 | Accept `--ask "<prompt>"` as the canonical explicit one-shot option while retaining the two positional/command aliases | Makes one-shot intent unambiguous in scripts and leaves the interactive no-argument entry unchanged |
+| D030 | Ship a POSIX `install.sh` that downloads a GitHub source archive, builds in staging, and registers `rein` in a user bin directory | Provides a one-command GitHub installation without publishing to a package registry or asking users to reproduce the dependency/build/link workflow; the installer remains an endpoint adapter, not a runtime implementation |
 
 ## 15. Milestones
 

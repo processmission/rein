@@ -23,7 +23,19 @@ Harness](https://www.npmjs.com/package/@deepseek-ai/dsh-app-boot)（dsh）之上
 需要 Node.js 24 或更高版本。
 
 ```sh
-pnpm add -g @processmission/rein
+curl -fsSL https://raw.githubusercontent.com/processmission/rein/main/install.sh | sh
+```
+
+安装器会从 GitHub 下载当前源码，在临时 staging 目录中自动安装依赖并
+构建 `dist/bin.js`，最后把 `rein` 注册到用户可写的 bin 目录。不需要包仓库
+账号。可以通过 `REIN_REF` 指定分支或 tag，通过 `REIN_BIN_DIR` 指定命令目录。
+
+如果已经有本地 checkout，也可以执行：
+
+```sh
+pnpm install
+make build
+pnpm add -g .
 ```
 
 ## 使用
