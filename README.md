@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/runtime-TypeScript%20%2B%20ESM-3178c6?logo=typescript&logoColor=white" alt="TypeScript and ESM">
   </p>
 
-  <p><a href="README.zh.md">中文文档</a></p>
+  <p><a href="README.zh.md">中文文档</a> | English</p>
 </div>
 
 rein is a small terminal coding agent built on the public modules of
