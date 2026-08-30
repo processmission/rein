@@ -3,7 +3,7 @@
 rein 是一个构建在 [DeepSeek
 Harness](https://www.npmjs.com/package/@deepseek-ai/dsh-app-boot)（dsh）之上的极简端侧编码 Agent。它只组合 dsh 的公开能力与必要的端侧适配，目标平台是 Linux ARM64 与 macOS ARM64；RISC-V64 在所选 dsh provider 可用时支持。
 
-中文文档 | [English](README.md)
+[English](https://github.com/processmission/rein/blob/main/README.md) | 中文
 
 ## 功能
 
