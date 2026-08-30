@@ -39,13 +39,6 @@ temporary staging directory, builds `dist/bin.js`, and registers the `rein`
 command in a user-writable bin directory. No package-registry publication or
 manual build step is required.
 
-To install a different branch or tag:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/processmission/rein/main/install.sh \
-  | REIN_REF=dev sh
-```
-
 ### Configure credentials
 
 Use an environment variable:
