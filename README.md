@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>rein</h1>
+  <h1>Rein</h1>
   <p><strong>Composable agents, built for the edge.</strong></p>
   <p>A focused terminal agent harness for endpoint coding workflows.</p>
 
